@@ -124,7 +124,6 @@ En todos los rechazos se conservan el estado del ticket y el contador y no se gu
 - Verificación de ausencia de escrituras o de interacciones cuando lo exige el escenario. Una lectura permitida no es lo mismo que ninguna interacción.
 - Aserciones específicas de las excepciones y de los campos relevantes. `assertNotNull` o comprobar el tamaño de una lista no basta para validar un mapeo.
 - Al menos un caso por servicio en el que el repositorio devuelva desde `save` una entidad con un ID asignado conocido, y se compruebe ese ID en la respuesta. Los mocks no generan UUID automáticamente.
-- Un reloj fijo para las pruebas de creación. Usa `Clock.fixed` con una zona explícita, por ejemplo UTC, y deriva ayer, hoy y mañana a partir de esa fecha. No dependas de la fecha de la computadora ni de esperas con `Thread.sleep`.
 
 Puedes construir las entidades y los DTO con sus setters. Usa un servicio real, repositorios Mockito y un `Clock` fijo real. Las anotaciones de Spring y JPA no necesitan ejecutarse para probar estas reglas.
 
@@ -142,7 +141,6 @@ Entrega una carpeta comprimida o un repositorio con:
 
 - El proyecto completo, conservando el código de producción.
 - Las pruebas en `src/test/java` y el `pom.xml` del proyecto.
-- Maven Wrapper, incluidos `.mvn/wrapper/maven-wrapper.properties`, `mvnw` y `mvnw.cmd`.
 - `RESULTADOS.md` con:
   - Comandos utilizados y versiones de Java y Maven.
   - Resumen de Surefire: pruebas ejecutadas, fallos, errores y pruebas omitidas.
